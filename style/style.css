@@ -1,13 +1,15 @@
 :root {
   --bg-color: #1e1e1e;
+  --accent-color: #0059fd;
+  --link-hover-color: #007acc;
   --typewriterSpeed: 2s;
   --typewriterCharacters: 24;
-  color: white;
 }
 
 body {
   font-family: "Source Sans Pro", sans-serif;
   text-align: center;
+  color: white;
   background: var(--bg-color);
 }
 
@@ -17,67 +19,73 @@ body {
   justify-content: center;
   align-items: center;
   width: 100%;
-  text-align: center;
 }
 
 h1 {
-  font-size: clamp(1rem, 3vw + 1rem, 4rem);
   font-family: "Source Code Pro", monospace;
+  font-size: clamp(1rem, 3vw + 1rem, 4rem);
   position: relative;
   width: max-content;
-  color: white;
 }
 
 h1::before,
 h1::after {
   content: "";
   position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
+  inset: 0;
 }
 
 h1::before {
   background: var(--bg-color);
-  animation: typewriter var(--typewriterSpeed) steps(var(--typewriterCharacters)) 1s forwards;
+  animation: typewriter var(--typewriterSpeed)
+    steps(var(--typewriterCharacters)) 1s forwards;
 }
 
 h1::after {
   width: 0.125em;
   background: white;
-  animation: typewriter var(--typewriterSpeed) steps(var(--typewriterCharacters)) 1s forwards,
+  animation: typewriter var(--typewriterSpeed) 
+      steps(var(--typewriterCharacters)) 1s forwards,
     blink 750ms steps(var(--typewriterCharacters)) infinite;
+}
+
+.subtitle {
+  font-size: 2rem;
+  font-weight: 400;
+  opacity: 0;
+  transform: translateY(3rem);
+  animation: fadeInUp 2s ease 
+    calc(var(--typewriterSpeed) + 2s) forwards;
 }
 
 .button {
   display: inline-block;
   align-items: center;
-  background-color: #0059fd;
-  border: none;
+  background-color: var(--accent-color);
   color: #ffffff;
   text-align: center;
+  text-decoration: none;
   font-size: 24px;
   padding: 20px;
   width: 200px;
-  transition: all 0.5s;
-  cursor: pointer;
   margin: 5px;
+  cursor: pointer;
+  transition: all 0.5s;
 }
 
 .button span {
-  cursor: pointer;
   display: inline-block;
   position: relative;
   transition: 0.5s;
+  cursor: pointer;
 }
 
 .button span:after {
   content: "\2192";
   position: absolute;
-  opacity: 0;
   top: 0;
   right: -20px;
+  opacity: 0;
   transition: 0.5s;
 }
 
@@ -90,38 +98,40 @@ h1::after {
   right: 0;
 }
 
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.image {
+  display: flex;
+  justify-content: center;
+}
+
 img {
   filter: drop-shadow(0.5rem 0.5rem 0.5rem #000000);
-  float: center;
   margin: 15px;
-  transition: margin 0.3s ease-out;
+  transition: transform 0.3s ease-out;
 }
 
 img:hover {
-  margin-top: 2px;
+  transform: translateY(-13px);
 }
 
 .hover_effect {
   height: 25%;
   width: auto;
+  transition: height 0.3s ease-out;
 }
 
 .hover_effect:hover {
   height: 100%;
-  width: auto;
-}
-
-.subtitle {
-  color: white;
-  font-size: 2rem;
-  font-weight: 400;
-  opacity: 0;
-  transform: translateY(3rem);
-  animation: fadeInUp 2s ease calc(var(--typewriterSpeed) + 2s) forwards;
 }
 
 .wrapper {
   width: 100%;
+  padding: 40px;
   margin: 40px auto;
 }
 
@@ -131,32 +141,46 @@ div.gallery {
 
 div.gallery ul {
   list-style-type: none;
-  margin-left: 35px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* ask about this */
+  gap: 25px;
+  margin: 0 35px;
+  padding: 0;
+}
+
+div.gallery ul li{
+  position:relative;
+  padding: 5px;
 }
 
 div.gallery ul li,
 div.gallery li img {
   width: 100%;
-  transition: all 0.1 ease-in-out;
-}
-
-div.gallery ul li {
-  position: relative;
-  float: left;
-  width: 300px;
-  height: 300px;
-  margin: 15px;
-  margin-bottom: 150px;
-  padding: 5px;
-  z-index: 0;
 }
 
 div.gallery ul li:hover {
   z-index: 5;
 }
 
+.gallery__img {
+  margin-top: 8px;
+  vertical-align: middle;
+  width: 100%;
+}
+
+#link {
+  display: block;
+  width: 100%;
+  color: white;
+}
+
+#link:hover,
+#link:focus {
+  color: var(--link-hover-color);
+}
+
 /* Create four equal columns that sits next to each other */
-.column {
+/* .column {
   flex: 25%;
   max-width: 25%;
   padding: 0;
@@ -176,23 +200,19 @@ div.gallery ul li:hover {
 }
 
 /* Responsive layout - makes the two columns stack on top of each other instead of next to each other */
-@media screen and (max-width: 600px) {
+/* @media screen and (max-width: 600px) {
   .column {
     flex: 100%;
     max-width: 100%;
   }
-}
+}  */
 
 @keyframes typewriter {
-  to {
-    left: 100%;
-  }
+  to { left: 100%; }
 }
 
 @keyframes blink {
-  to {
-    background: transparent;
-  }
+  to { background: transparent; }
 }
 
 @keyframes fadeInUp {
@@ -200,20 +220,4 @@ div.gallery ul li:hover {
     opacity: 1;
     transform: translateY(0);
   }
-}
-
-#link {
-  position: flex;
-  bottom: 2em;
-  width: 100%;
-  color: white;
-}
-
-#link:hover,
-#link:focus {
-  color: #007acc;
-}
-.image {
-  display: flex;
-  justify-content: center;
 }
