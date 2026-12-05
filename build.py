@@ -21,7 +21,6 @@ def generate_html():
   </body>
 </html>
 """
-    print(html)
     with open('art.html', 'w') as file:
         file.write(html)
 
@@ -29,7 +28,7 @@ def getLink(item):
     item = re.split("_", item, 1)
     match item[0]:
         case "artsbvg":
-            return "https://bsky.app/profile/artsbvg.bsky.social"
+            return "https://bsky.app/profile/zinthosexe.bsky.social"
         case "aussiekitten":
             return "https://bsky.app/profile/aussiekitten.com"
         case "dot":
@@ -45,11 +44,13 @@ def getLink(item):
         case "kingterrae":
                 return "https://bsky.app/profile/kingterrae.bsky.social"
         case "kirodog":
-                return "https://bsky.app/profile/kiro.dog"
+                return "https://bsky.app/profile/kirohusky.bsky.social"
         case "mauzymice":
                 return "https://bsky.app/profile/mauzymice.bsky.social"
         case "nashew":
                 return "https://bsky.app/profile/nashew.bsky.social"
+        case "nipi":
+                return "https://bsky.app/profile/nipip.bsky.social"
         case "petunia":
                 return "https://bsky.app/profile/petuniabubbles.bsky.social"
         case "rainykitten":
@@ -63,7 +64,9 @@ def getLink(item):
         case "wackyanimal":
             return "https://bsky.app/profile/wackyanimal.bsky.social"
         case "zapderg":
-            return "https://bsky.app/profile/magiczapdragon.bsky.social"        
+            return "https://bsky.app/profile/magiczapdragon.bsky.social"
+        case "zorristars":
+            return "https://bsky.app/profile/zorristars.bsky.social"
         case _:    
             return "https://example.com"
     
