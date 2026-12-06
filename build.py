@@ -50,7 +50,7 @@ def getLink(item):
         case "nashew":
                 return "https://bsky.app/profile/nashew.bsky.social"
         case "nipi":
-                return "https://bsky.app/profile/nipip.bsky.social"
+                return "https://bsky.app/profile/nipi.bsky.social"
         case "petunia":
                 return "https://bsky.app/profile/petuniabubbles.bsky.social"
         case "rainykitten":
